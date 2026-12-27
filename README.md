@@ -116,7 +116,9 @@ A cover and an icon are two properties of the note: `cover: "[[mountains.jpg]]"`
 
 ## Install
 
-The plugin is not in the community plugin list yet. To install it by hand:
+In Obsidian, open **Settings → Community plugins → Browse** and search for **Dynamic Pages**. You can also find it in the [community directory](https://community.obsidian.md/plugins/dynamic-pages).
+
+To install it by hand:
 
 1. Download `main.js`, `manifest.json` and `styles.css` from the latest release.
 2. Put them in `<your vault>/.obsidian/plugins/dynamic-pages/`.
