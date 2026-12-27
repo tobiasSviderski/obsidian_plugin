@@ -1,0 +1,9 @@
+{
+	"id": "dynamic-pages",
+	"name": "Dynamic Pages",
+	"version": "0.1.0",
+	"minAppVersion": "1.7.4",
+	"description": "Add editable databases, simple tables, charts, page layouts and a slash menu to your notes.",
+	"author": "Mark",
+	"isDesktopOnly": false
+}

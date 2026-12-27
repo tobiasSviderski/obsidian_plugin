@@ -1,0 +1,160 @@
+/* Styles that Svelte components cannot hold, such as those for menus and modals.
+   The build puts them in styles.css, which Obsidian loads. */
+
+/* Keeps margins inside the widget, so the editor measures its height correctly. */
+.dp-solid-block {
+	display: flow-root;
+}
+
+/* Obsidian cuts off what lies outside a widget, such as the frame and add button of columns. */
+.markdown-source-view.mod-cm6 .cm-content > .dp-solid-block[contenteditable='false'] {
+	contain: none !important;
+}
+
+/* Columns in places the plugin does not draw itself, such as embeds and PDF export. */
+.dp-layout-on .callout[data-callout='columns'] {
+	padding: 0;
+	border: none;
+	background: none;
+	mix-blend-mode: normal;
+}
+.dp-layout-on .callout[data-callout='columns'] > .callout-title,
+.dp-layout-on .callout[data-callout='col'] > .callout-title {
+	display: none;
+}
+.dp-layout-on .callout[data-callout='columns'] > .callout-content {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	gap: 25px;
+	padding: 0;
+	background: none;
+}
+.dp-layout-on .callout[data-callout='col'] {
+	margin: 0;
+	padding: 0;
+	border: none;
+	background: none;
+	mix-blend-mode: normal;
+}
+.dp-layout-on .callout[data-callout='col'] > .callout-content {
+	padding: 0;
+	background: none;
+}
+
+/* The lists for picking a cover and an icon. */
+.dp-cover-choice,
+.dp-icon-choice {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-3);
+}
+.dp-cover-choice img {
+	width: 96px;
+	height: 48px;
+	border-radius: var(--radius-s);
+	object-fit: cover;
+}
+
+/* The slash menu. */
+.suggestion-container:has(.dp-slash-item) {
+	width: 340px;
+	max-width: calc(100vw - 24px);
+}
+.dp-slash-group {
+	padding: var(--size-4-2) var(--size-4-2) var(--size-4-1);
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-medium);
+}
+.dp-slash-group:not(:first-child) {
+	margin-top: var(--size-4-1);
+	border-top: 1px solid var(--background-modifier-border);
+}
+.dp-slash-item {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-3);
+}
+.dp-slash-icon {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+	background: var(--background-primary);
+}
+.dp-slash-text {
+	flex: 1;
+	min-width: 0;
+}
+.dp-slash-description {
+	overflow: hidden;
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.dp-slash-item.is-selected::after {
+	content: 'Enter';
+	color: var(--text-accent);
+	font-size: var(--font-ui-smaller);
+}
+
+/* Colours of options and charts: the same hues for both, chosen apart for light and dark. */
+body {
+	--dp-blue: #257de0;
+	--dp-orange: #f47230;
+	--dp-teal: #00b894;
+	--dp-yellow: #f2a600;
+	--dp-pink: #ee7fac;
+	--dp-green: #008a17;
+	--dp-purple: #6a4ce2;
+	--dp-red: #ec4647;
+	--dp-gray: #8a8a8a;
+}
+body.theme-dark {
+	--dp-blue: #338ced;
+	--dp-orange: #e76624;
+	--dp-teal: #00a888;
+	--dp-yellow: #d28e05;
+	--dp-pink: #e24d8b;
+	--dp-green: #0aac23;
+	--dp-purple: #9887ef;
+	--dp-red: #eb6263;
+	--dp-gray: #808080;
+}
+
+/* An option of a select field, in cells, cards and menus. */
+.dp-chip {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: 10px;
+	background: color-mix(in srgb, var(--dp-chip) 26%, transparent);
+	color: color-mix(in srgb, var(--dp-chip) 35%, var(--text-normal));
+	font-size: var(--font-ui-smaller);
+	line-height: 1.5;
+	white-space: nowrap;
+}
+.dp-option-dot {
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: var(--dp-option);
+}
+.dp-option .setting-item-info { flex: none; margin-inline-end: var(--size-4-2); }
+.dp-option .setting-item-control { flex: 1; }
+.dp-option .setting-item-control input { flex: 1; min-width: 0; }
+.dp-option .setting-item-control select { width: 8em; }
+.dp-choice-note {
+	margin-inline-start: 8px;
+	color: var(--text-faint);
+}
+
+/* Labels for screen readers. Obsidian would show them as tooltips, over what they name. */
+:is(.dp-db, .dp-chart, .dp-simple-table) [aria-label]:not(button) { --no-tooltip: true; }
+:is(.dp-db, .dp-chart) button { --no-tooltip: false; }
